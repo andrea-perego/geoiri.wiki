@@ -1,10 +1,10 @@
 GeoIRI is an experimental implementation of an URI/IRI space meant to denote arbitrary geometries, in arbitrary coordinate reference systems, by resolvable URI/IRIs.
 
-This work builds upon the pioneering approach adopted by [Ian Davis](http://iandavis.com/) at [PlaceTime.com](http://placetime.com/) for spatial coordinates, where two-dimensional points in the [WGS84 datum](http://en.wikipedia.org/wiki/World_Geodetic_System) are encoded directly in the relevant URI, which is then resolved to different representations based on HTTP content negotiation.
+This work builds upon the pioneering approach adopted by [Ian Davis](http://iandavis.com/) at [PlaceTime.com](http://vocab.org/placetime/) for spatial coordinates, where two-dimensional points in the [WGS84 datum](http://en.wikipedia.org/wiki/World_Geodetic_System) are encoded directly in the relevant URI, which is then resolved to different representations based on HTTP content negotiation.
 
 For instance, the following URI
 
-<pre><a href="http://placetime.com/geopoint/wgs84/X0Y0">http://placetime.com/geopoint/wgs84/X0Y0</a></pre>
+<pre><a href="http://vocab.org/placetime/geopoint/wgs84/X0Y0">http://vocab.org/placetime/geopoint/wgs84/X0Y0</a></pre>
 
 denotes point with 0° of latitude (`Y0`) and 0° of longitude (`X0`) in the WGS84 datum.
 
@@ -22,7 +22,14 @@ whereas the corresponding description resources (i.e., the description/encoding 
 
 The different components of the URI patterns above are as follows:
 
-<dl><dt><var>CRS</var></dt><dd>It denotes the coordinate reference system, expressed by a number corresponding to the EPSG SRID. E.g., value `4326` will denote EPSG:4326 = WGS84.</dd><dt><var>string-encoded geometry</var></dt><dd>It denotes a geometry encoded in the Well-Known Text (WKT) format. Spaces in the WKT string can be either %-encoded (i.e., replaced with `%20`) or replaced with char “`_`” (_underscore_). E.g.: the WKT string`POINT(0 0)` will be encoded either as`POINT(0**%20**0)` or as`POINT(0**_**0)`.</dd><dt><var>file extension</var></dt><dd>It explicitly denotes the specific requested geometry encoding. If omitted, the returned encoding is determined by HTTP content negotiation.</dd></dl>
+<dl>
+<dt><var>CRS</var></dt>
+<dd>It denotes the coordinate reference system, expressed by a number corresponding to the EPSG SRID. E.g., value <code>4326</code> will denote EPSG:4326 = WGS84.</dd>
+<dt><var>string-encoded geometry</var></dt>
+<dd>It denotes a geometry encoded in the Well-Known Text (WKT) format. Spaces in the WKT string can be either %-encoded (i.e., replaced with <code>%20</code>) or replaced with char “<code>_</code>” (_underscore_). E.g.: the WKT string <code>POINT(0 0)</code> will be encoded either as <code>POINT(0<strong>%20</strong>0)</code> or as <code>POINT(0<strong>_</strong>0)`.</dd>
+<dt><var>file extension</var></dt>
+<dd>It explicitly denotes the specific requested geometry encoding. If omitted, the returned encoding is determined by HTTP content negotiation.</dd>
+</dl>
 
 For instance, the following (fake) URI
 
@@ -44,9 +51,68 @@ Similarly, the URI patterns proposed above are a simple example of how to organi
 
 Currently, GeoIRI can resolve geometry URIs to one of the following encodings:
 
-<table><thead><tr><th>Format</th><th>Content type</th><th>Extension</th></tr></thead><tbody><tr><td>HTML</td><td>`text/html`</td><td>`.html`</td></tr><tr><td>RDF/XML</td><td>`application/rdf+xml`</td><td>`.rdf`</td></tr><tr><td>JSON-LD*</td><td>`application/ld+json`</td><td>`.jsonld`</td></tr><tr><td>N3</td><td>`text/n3`</td><td>`.n3`</td></tr><tr><td>Turtle</td><td>`text/turtle`</td><td>`.ttl`</td></tr><tr><td>N-Triples</td><td rowspan="2">`text/plain`</td><td>`.nt`</td></tr><tr><td>WKT</td><td>`.txt`</td></tr><tr><td>GML</td><td>`application/gml+xml`</td><td>`.gml`</td></tr><tr><td>GeoJSON</td><td>`application/json`</td><td>`.json`</td></tr><tr><td>KML</td><td>`application/vnd.google-earth.kml+xml`</td><td>`.kml`</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Content type</th>
+<th>Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td><code>text/html</code></td>
+<td><code>.html</code></td>
+</tr>
+<tr>
+<td>RDF/XML</td>
+<td><code>application/rdf+xml</code></td>
+<td><code>.rdf</code></td>
+</tr>
+<tr>
+<td>JSON-LD*</td>
+<td><code>application/ld+json</code></td>
+<td><code>.jsonld</code></td>
+</tr>
+<tr>
+<td>N3</td>
+<td><code>text/n3</code></td>
+<td><code>.n3</code></td>
+</tr>
+<tr>
+<td>Turtle</td>
+<td><code>text/turtle</code></td>
+<td><code>.ttl</code></td>
+</tr>
+<tr>
+<td>N-Triples</td>
+<td rowspan="2"><code>text/plain</code></td>
+<td><code>.nt</code></td>
+</tr>
+<tr>
+<td>WKT</td>
+<td><code>.txt</code></td>
+</tr>
+<tr>
+<td>GML</td>
+<td><code>application/gml+xml</code></td>
+<td><code>.gml</code></td>
+</tr>
+<tr>
+<td>GeoJSON</td>
+<td><code>application/json</code></td>
+<td><code>.json</code></td>
+</tr>
+<tr>
+<td>KML</td>
+<td><code>application/vnd.google-earth.kml+xml</code></td>
+<td><code>.kml</code></td>
+</tr>
+</tbody>
+</table>
 
-* JSON-LD is obtained through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API.
+*JSON-LD is obtained through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API.
 
 ## The RDF representation
 
