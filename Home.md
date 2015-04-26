@@ -16,7 +16,7 @@ Before going in the details of how GeoIRI is implemented, I would like to stress
 
 The idea is to denote geometries by using URI/IRIs encoded based on the following pattern:
 
-<pre>*/<strong>id</strong>/geometry/&lt;<var>CRS</var>&gt;/&lt;<var>string-encoded geometry</var>&gt;[.&lt;<var>file extension</var>&gt;]</pre>
+<pre>*/<strong>id</strong>/geometry/&lt;<var>CRS</var>&gt;/&lt;<var>string-encoded geometry</var>&gt;</pre>
 
 whereas the corresponding description resources (i.e., the description/encoding of geometries) are denoted by the following URI/IRIs pattern:
 
