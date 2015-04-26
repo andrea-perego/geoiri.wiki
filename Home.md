@@ -89,11 +89,12 @@ Currently, GeoIRI can resolve geometry URIs to one of the following encodings:
 </tr>
 <tr>
 <td>N-Triples</td>
-<td rowspan="2"><code>text/plain</code></td>
+<td><code>application/n-triples</code></td>
 <td><code>.nt</code></td>
 </tr>
 <tr>
 <td>WKT</td>
+<td><code>text/plain</code></td>
 <td><code>.txt</code></td>
 </tr>
 <tr>
