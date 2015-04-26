@@ -28,7 +28,13 @@ PHP extensions and libraries used by GeoIRI:
 
 The content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder can be used to easily set up the GeoIRI API.
 
-### Create PostGIS-enabled database
+### Configuring Apache
+
+GeoIRI requires the [`mod_rewrite`](http://httpd.apache.org/docs/current/mod/mod_rewrite.html) module to be enabled.
+
+Other directives are specified in the [`demo/.htaccess`](/andrea-perego/geoiri/blob/master/demo/.htaccess) file.
+
+### Create a PostGIS-enabled database
 
 GeoIRI uses PostGIS only to return geometries in different encodings, and it does not store any content. A database is however needed to use PostGIS functionalities. 
 
