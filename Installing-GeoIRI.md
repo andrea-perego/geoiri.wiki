@@ -1,7 +1,7 @@
 ## System requirements
 
 GeoIRI has been tested on both Linux and Windows.
-
+``
 In order to set up the GeoIRI API, the following software need to be installed.
 
 Web server:
@@ -51,19 +51,21 @@ Folder [`demo/`](/andrea-perego/geoiri/blob/master/demo/) includes all what is n
 
 In the following instructions, we use as document root `/var/www/`, and we suppose that the content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder is copied to `/var/www/geoiri/`, and that PostgreSQL and PostGIS are installed on the same machine used for GeoIRI.
 
-1. Copy libraries conNeg, EasyRdf, and GeoIRI in the corresponding subfolders in `/var/www/geoiri/lib/`
-1. Open file `/var/www/geoiri/geometry/index.php` and set the connection parameters to the database by modifying accordingly the following lines:
-```php
-// The name of the database
-$database = 'geoiri';
-// The username of the database owner
-$username = 'geoiri';
-// The password of the database owner
-$password = 'ThePasswordYouChose';
-// The database host specification: hostname[:port]
-$hostspec = 'localhost';
-```
-1. Open file `/var/www/geoiri/.htaccess` and modify directive `RewriteBase` by specifying the absolute path from the focument root to the GeoIRI folder:
-```apache
-RewriteBase /geoiri/
-```
+1. Copy libraries conNeg, EasyRdf, and GeoIRI in the corresponding subfolders in <code>/var/www/geoiri/lib/</code>
+1. Open file <code>/var/www/geoiri/geometry/index.php</code> and set the connection parameters to the database by modifying accordingly the following lines:
+
+  ````php
+  // The name of the database
+  $database = 'geoiri';
+  // The username of the database owner
+  $username = 'geoiri';
+  // The password of the database owner
+  $password = 'ThePasswordYouChose';
+  // The database host specification: hostname[:port]
+  $hostspec = 'localhost';
+  ````
+1. Open file <code>/var/www/geoiri/.htaccess</code> and modify directive <code>RewriteBase</code> by specifying the absolute path from the focument root to the GeoIRI folder:
+
+  ````apache
+  RewriteBase /geoiri/
+  ````
