@@ -137,7 +137,7 @@ All the above representations are linked together by using the [`owl:sameAs`](ht
 
 The above statements are finally included in an RDF template based on the one used at [reference.data.gov.uk](http://reference.data.gov.uk/). More precisely, the description of a geometry is represented as a [`prv:DataItem`](http://trdf.sourceforge.net/provenance/ns.html#DataItem), and it is linked to all its available distributions—i.e., its different representations/encodings.
 
-For a complete example of RDF representation (serialised as RDF/XML), open the following URL:
+Complete examples of RDF representation (serialised as RDF/XML), are available in the [`examples/`](/andrea-perego/geoiri/blob/master/examples/) folder, included in the GeoIRI distribution. E.g., see:
 
 <pre><a href="/andrea-perego/geoiri/blob/master/examples/point(0_0).rdf">http://some.site/geoiri/id/geometry/4326/point(0_0).rdf</a></pre>
 
