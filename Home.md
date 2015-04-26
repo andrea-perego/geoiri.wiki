@@ -103,7 +103,7 @@ Currently, GeoIRI can resolve geometry URIs to one of the following encodings:
 </tr>
 <tr>
 <td>GeoJSON</td>
-<td><code>application/json</code></td>
+<td><code>application/vnd.geo+json</code></td>
 <td><code>.json</code></td>
 </tr>
 <tr>
