@@ -72,7 +72,7 @@ The above statements are finally included in an RDF template based on the one us
 
 For a complete example of RDF representation (serialised as RDF/XML), open the following URL:
 
-<pre><a href="../master/examples/point(0_0).rdf">http://some.site/geoiri/id/geometry/4326/point(0_0).rdf</a></pre>
+<pre><a href="/andrea-perego/geoiri/blob/master/examples/point(0_0).rdf">http://some.site/geoiri/id/geometry/4326/point(0_0).rdf</a></pre>
 
 ## Underlying technologies
 
