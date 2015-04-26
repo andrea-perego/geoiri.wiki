@@ -26,7 +26,7 @@ PHP extensions and libraries used by GeoIRI:
 
 ## Installation instructions
 
-The content of the [`demo`](demo/) folder can be used to easily set up the GeoIRI API.
+The content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder can be used to easily set up the GeoIRI API.
 
 ### Create PostGIS-enabled database
 
@@ -47,9 +47,9 @@ postgres=# \q
 
 ### Setting up the GeoIRI API
 
-Folder [`demo`](demo/) includes all what is needed to set up a working GeoIRI API. Basically, what you have to do is to copy the folder's content somewhere in the document root of the HTTP server, and to specify some configuration parameters. 
+Folder [`demo/`](/andrea-perego/geoiri/blob/master/demo/) includes all what is needed to set up a working GeoIRI API. Basically, what you have to do is to copy the folder's content somewhere in the document root of the HTTP server, and to specify some configuration parameters. 
 
-In the following instructions, we use as document root `/var/www/`, and we suppose that the content of the [`demo`](demo/) folder is copied to `/var/www/geoiri/`, and that PostgreSQL and PostGIS are installed on the same machine used for GeoIRI.
+In the following instructions, we use as document root `/var/www/`, and we suppose that the content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder is copied to `/var/www/geoiri/`, and that PostgreSQL and PostGIS are installed on the same machine used for GeoIRI.
 
 1. Copy libraries conNeg, EasyRdf, and GeoIRI in the corresponding subfolders in `/var/www/geoiri/lib/`
 1. Open file `/var/www/geoiri/geometry/index.php` and set the connection parameters to the database by modifying accordingly the following lines:
