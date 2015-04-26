@@ -28,7 +28,7 @@ The different components of the URI patterns above are as follows:
 <dt><var>CRS</var></dt>
 <dd>It denotes the coordinate reference system, expressed by a number corresponding to the EPSG SRID. E.g., value <code>4326</code> will denote EPSG:4326 = WGS84.</dd>
 <dt><var>string-encoded geometry</var></dt>
-<dd>It denotes a geometry encoded in the <a href="http://en.wikipedia.org/wiki/Well-known_text">Well-Known Text (WKT)</a> format. Spaces in the WKT string can be either %-encoded (i.e., replaced with <code>%20</code>) or replaced with char “<code>_</code>” (_underscore_). E.g.: the WKT string <code>POINT(0 0)</code> will be encoded either as <code>POINT(0<strong>%20</strong>0)</code> or as <code>POINT(0<strong>_</strong>0)`.</dd>
+<dd>It denotes a geometry encoded in the <a href="http://en.wikipedia.org/wiki/Well-known_text">Well-Known Text (WKT)</a> format. Spaces in the WKT string can be either %-encoded (i.e., replaced with <code>%20</code>) or replaced with char “<code>_</code>” (_underscore_). E.g.: the WKT string <code>POINT(0 0)</code> will be encoded either as <code>POINT(0<strong>%20</strong>0)</code> or as <code>POINT(0<strong>_</strong>0)</code>.</dd>
 <dt><var>file extension</var></dt>
 <dd>It explicitly denotes the specific requested geometry encoding. If omitted, the returned encoding is determined by HTTP content negotiation.</dd>
 </dl>
