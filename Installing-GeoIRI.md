@@ -1,28 +1,21 @@
 ## System requirements
 
 GeoIRI has been tested on both Linux and Windows.
-``
+
 In order to set up the GeoIRI API, the following software need to be installed.
 
-Web server:
-
-* [Apache HTTP Server](http://httpd.apache.org/)
-
-PHP:
-
-* [PHP](http://php.net/)
-* [PEAR](http://pear.php.net/)
-
-Database and geometry engine:
-
-* [PostgreSQL](http://www.postgresql.org/)
-* [PostGIS](http://postgis.net/)
-
-PHP extensions and libraries used by GeoIRI:
-
-* [MDB2](http://pear.php.net/package/MDB2/): to connect to the database.
-* [conNeg](http://ptlis.net/source/php/content-negotiation/): to manage content negotiation.
-* [EasyRdf](http://www.easyrdf.org/): to generate the N3, Turtle, and N-Triples RDF serialisations (JSON-LD is obtained on the fly through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API)
+* Web server:
+  * [Apache HTTP Server](http://httpd.apache.org/)
+* PHP:
+  * [PHP](http://php.net/)
+  * [PEAR](http://pear.php.net/)
+* Database and geometry engine:
+  * [PostgreSQL](http://www.postgresql.org/)
+  * [PostGIS](http://postgis.net/)
+* PHP extensions and libraries used by GeoIRI:
+  * [MDB2](http://pear.php.net/package/MDB2/): to connect to the database.
+  * [conNeg](http://ptlis.net/source/php/content-negotiation/): to manage content negotiation.
+  * [EasyRdf](http://www.easyrdf.org/): to generate the N3, Turtle, and N-Triples RDF serialisations (JSON-LD is obtained on the fly through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API)
 
 ## Installation instructions
 
@@ -57,8 +50,8 @@ Folder [`demo/`](/andrea-perego/geoiri/blob/master/demo/) includes all what is n
 
 In the following instructions, we use as document root `/var/www/`, and we suppose that the content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder is copied to `/var/www/geoiri/`, and that PostgreSQL and PostGIS are installed on the same machine used for GeoIRI.
 
-1. Copy libraries conNeg, EasyRdf, and GeoIRI in the corresponding subfolders in <code>/var/www/geoiri/lib/</code>
-1. Open file <code>/var/www/geoiri/geometry/index.php</code> and set the connection parameters to the database by modifying accordingly the following lines:
+1. Download libraries conNeg and EasyRdf, and copy them in the corresponding subfolders in [`/var/www/geoiri/lib/`](/andrea-perego/geoiri/blob/master/demo/lib/)
+1. Open file [`/var/www/geoiri/geometry/index.php`](/andrea-perego/geoiri/blob/master/demo/geometry/index.php) and set the connection parameters to the database by modifying accordingly the following lines:
 
   ````php
   // The name of the database
@@ -70,7 +63,7 @@ In the following instructions, we use as document root `/var/www/`, and we suppo
   // The database host specification: hostname[:port]
   $hostspec = 'localhost';
   ````
-1. Open file <code>/var/www/geoiri/.htaccess</code> and modify directive <code>RewriteBase</code> by specifying the absolute path from the focument root to the GeoIRI folder:
+1. Open file [`/var/www/geoiri/.htaccess`](/andrea-perego/geoiri/blob/master/demo/.htaccess) and modify directive <code>RewriteBase</code> by specifying the absolute path from the document root to the GeoIRI folder:
 
   ````apache
   RewriteBase /geoiri/
