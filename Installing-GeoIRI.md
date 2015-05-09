@@ -40,7 +40,7 @@ $ su postgres
 $ psql
 postgres=# CREATE ROLE geoiri LOGIN PASSWORD 'ChooseYourPassword' SUPERUSER INHERIT CREATEDB NOCREATEROLE ;
 postgres=# CREATE DATABASE geoiri WITH OWNER = geoiri ENCODING = 'UTF8';
-postgres=# \connect geoiri;
+postgres=# \connect geoiri
 postgres=# CREATE EXTENSION postgis;;
 postgres=# \q
 ```
@@ -69,3 +69,11 @@ In the following instructions, we use as document root `/var/www/`, and we suppo
   ````apache
   RewriteBase /geoiri/
   ````
+
+If all has gone well, you should be able to see the GeoIRI welcome page here:
+
+<pre><a href="http://localhost/geoiri/">http://localhost/geoiri/</a></pre>
+
+To check whether the API is working, try this GeoIRI:
+
+<pre><a href="http://localhost/geoiri/id/geometry/4326/point(0_40)">http://localhost/geoiri/id/geometry/4326/point(0_40)</a></pre>
