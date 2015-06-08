@@ -74,6 +74,10 @@ If all has gone well, you should be able to see the GeoIRI welcome page here:
 
 <pre><a href="http://localhost/geoiri/">http://localhost/geoiri/</a></pre>
 
+![](https://github.com/andrea-perego/geoiri/blob/master/screenshots/geoiri-home.png)
+
 To check whether the API is working, try this GeoIRI:
 
 <pre><a href="http://localhost/geoiri/id/geometry/4326/point(0_40)">http://localhost/geoiri/id/geometry/4326/point(0_40)</a></pre>
+
+![](https://github.com/andrea-perego/geoiri/blob/master/screenshots/geoiri-geometry-point-example.png)
