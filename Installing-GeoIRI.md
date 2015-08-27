@@ -53,6 +53,8 @@ $ pear install MDB2
 $ pear install MDB2#pgsql
 ```
 
+Instructions on how to install PEAR can be found [here](http://pear.php.net/manual/en/installation.getting.php).
+
 ### Setting up the GeoIRI API
 
 Folder [`demo/`](/andrea-perego/geoiri/blob/master/demo/) includes all what is needed to set up a working GeoIRI API. Basically, what you have to do is to copy the folder's content somewhere in the document root of the HTTP server, and to specify some configuration parameters. 
