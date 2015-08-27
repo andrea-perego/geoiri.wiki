@@ -75,7 +75,7 @@ Currently, GeoIRI can resolve geometry URIs to one of the following encodings:
 <td><code>.rdf</code></td>
 </tr>
 <tr>
-<td>JSON-LD*</td>
+<td>JSON-LD</td>
 <td><code>application/ld+json</code></td>
 <td><code>.jsonld</code></td>
 </tr>
@@ -117,8 +117,6 @@ Currently, GeoIRI can resolve geometry URIs to one of the following encodings:
 </tbody>
 </table>
 
-*JSON-LD is obtained through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API.
-
 ## The RDF representation
 
 Since there is currently no “de facto” standard way for representing geometries in RDF, the basic idea is to include any of the most used encodings. Thanks to this, an agent able to understand only a specific subset of the available representation, will be able to find them, and ignore the rest.
@@ -148,10 +146,8 @@ Complete examples of RDF representation (serialised as RDF/XML), are available i
 <dl>
 <dt><a href="http://postgis.refractions.net/">PostGIS</a></dt>
 <dd>Used to generate the WKT, GML, GeoJSON, and KML encodings of the geometry, as well as the <a href="http://geohash.org/">geohash.org</a> URI.</dd>
-<dt><a href="http://ptlis.net/source/php/content-negotiation/">PHP conNeg library</a></dt>
+<dt><a href="https://github.com/ptlis/conneg">PHP conNeg library</a></dt>
 <dd>Used to manage HTTP content negotiation.</dd>
-<dt><a href="http://www.aelius.com/njh/easyrdf/">EasyRdf</a></dt>
-<dd>Used to generate the N3, Turtle, and N-Triples RDF serialisations.</dd>
-<dt><a href="http://rdf-translator.appspot.com/">RDF Translator</a></dt>
-<dd>Used to get the JSON-LD RDF serialisation.</dd>
+<dt><a href="http://www.easyrdf.org/">EasyRDF</a> + <a href="https://github.com/lanthaler/JsonLD">ML/JSON-LD</a></dt>
+<dd>Used to generate the N3, Turtle, N-Triples, and JSON-LD RDF serialisations.</dd>
 </dl>
