@@ -2,7 +2,7 @@
 
 ![](https://github.com/andrea-perego/geoiri/blob/master/screenshots/geoiri-geometry-multipolygon-example.png)
 
-GeoIRI is an experimental implementation of an URI/IRI space meant to denote arbitrary geometries, in arbitrary coordinate reference systems, by resolvable URI/IRIs.
+GeoIRI is an experimental implementation of an URI/IRI space meant to denote arbitrary geometries, in arbitrary coordinate reference systems, by resolvable HTTP URI/IRIs.
 
 This work builds upon the pioneering approach adopted by [Ian Davis](http://iandavis.com/) at [PlaceTime.com](http://vocab.org/placetime/) for spatial coordinates, where two-dimensional points in the [WGS84 datum](http://en.wikipedia.org/wiki/World_Geodetic_System) are encoded directly in the relevant URI, which is then resolved to different representations based on HTTP content negotiation.
 
@@ -16,7 +16,7 @@ Before going in the details of how GeoIRI is implemented, I would like to stress
 
 ## The GeoIRI Syntax
 
-The idea is to denote geometries by using URI/IRIs encoded based on the following pattern:
+The idea is to denote geometries by using HTTP URI/IRIs encoded based on the following pattern:
 
 <pre>*/<strong>id</strong>/geometry/&lt;<var>CRS</var>&gt;/&lt;<var>string-encoded geometry</var>&gt;</pre>
 
@@ -47,7 +47,7 @@ Using a WKT string to encode a geometry in a URI cannot of course work for too c
 
 In such a case, a number of solutions might be devised. For instance, the service may replace such WKT string with a fixed-length hash value, and store the mapping temporarily. Alternatively, the service may give the user the ability to assign a “name” to such geometry, and store the mapping persistently, for future re-uses. Of course, in both cases the URI will not carry any longer information about the geometry which can be directly used by an agent without resolving the URI itself.
 
-Anyway, as said earlier, the purpose of GeoIRI is more to give a working example of how to denote geometries by resolvable URIs, rather than proposing the best solution for this.
+Anyway, as said earlier, the purpose of GeoIRI is more to give a working example of how to denote geometries by resolvable HTTP URIs, rather than proposing the best solution for this.
 
 Similarly, the URI patterns proposed above are a simple example of how to organise such URIs.
 
