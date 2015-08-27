@@ -6,16 +6,15 @@ In order to set up the GeoIRI API, the following software need to be installed.
 
 * Web server:
   * [Apache HTTP Server](http://httpd.apache.org/)
-* PHP:
+* Server-side scripting language:
   * [PHP](http://php.net/)
-  * [PEAR](http://pear.php.net/)
 * Database and geometry engine:
   * [PostgreSQL](http://www.postgresql.org/)
   * [PostGIS](http://postgis.net/)
-* PHP extensions and libraries used by GeoIRI:
+* Extensions and libraries used by GeoIRI:
   * [MDB2](http://pear.php.net/package/MDB2/): to connect to the database.
-  * [conNeg](http://ptlis.net/source/php/content-negotiation/): to manage content negotiation.
-  * [EasyRdf](http://www.easyrdf.org/): to generate the N3, Turtle, and N-Triples RDF serialisations (JSON-LD is obtained on the fly through a call to the [RDF Translator](http://rdf-translator.appspot.com/) API)
+  * [conNeg](https://github.com/ptlis/conneg): to manage content negotiation.
+  * [EasyRdf](http://www.easyrdf.org/) + [ML/JSON-LD](https://github.com/lanthaler/JsonLD): to generate the N3, Turtle, N-Triples, and JSON-LD RDF serialisations.
 
 ## Installation instructions
 
@@ -45,13 +44,22 @@ postgres=# CREATE EXTENSION postgis;;
 postgres=# \q
 ```
 
+### Installing MDB2
+
+Install [MDB2](http://pear.php.net/manual/en/package.database.mdb2.intro.php) via [PEAR](http://pear.php.net/), along with the `MDB2#pgsql` driver:
+
+```bash
+$ pear install MDB2
+$ pear install MDB2#pgsql
+```
+
 ### Setting up the GeoIRI API
 
 Folder [`demo/`](/andrea-perego/geoiri/blob/master/demo/) includes all what is needed to set up a working GeoIRI API. Basically, what you have to do is to copy the folder's content somewhere in the document root of the HTTP server, and to specify some configuration parameters. 
 
 In the following instructions, we use as document root `/var/www/`, and we suppose that the content of the [`demo/`](/andrea-perego/geoiri/blob/master/demo/) folder is copied to `/var/www/geoiri/`, and that PostgreSQL and PostGIS are installed on the same machine used for GeoIRI.
 
-1. Download libraries conNeg and EasyRdf, and copy them in the corresponding subfolders in [`/var/www/geoiri/lib/`](/andrea-perego/geoiri/blob/master/demo/lib/)
+1. Move to folder [`/var/www/geoiri/lib/composer`](/andrea-perego/geoiri/blob/master/demo/lib/composer/), and follow the instructions of the [`README.md`](/andrea-perego/geoiri/blob/master/demo/lib/composer/README.md) file to install the libraries required by GeoIRI
 1. Open file [`/var/www/geoiri/geometry/index.php`](/andrea-perego/geoiri/blob/master/demo/geometry/index.php) and set the connection parameters to the database by modifying accordingly the following lines:
 
   ````php
