@@ -61,13 +61,16 @@ In the following instructions, we use as document root `/var/www/`, and we suppo
 
   ````php
   // The name of the database
-  $database = 'geoiri';
+  $dbname = 'geoiri';
   // The username of the database owner
-  $username = 'geoiri';
+  $user = 'geoiri';
   // The password of the database owner
-  $password = 'ThePasswordYouChose';
-  // The database host specification: hostname[:port]
-  $hostspec = 'localhost';
+  $password = '';
+  // The database host name specification
+  $host = 'localhost';
+  // The port used by PostgreSQL. This parameter is optional, and must be specified only if 
+  // different from the default port (i.e., 5432)
+  //$port = '5432';
   ````
 1. Open file [`/var/www/geoiri/.htaccess`](/andrea-perego/geoiri/blob/master/demo/.htaccess) and modify directive <code>RewriteBase</code> by specifying the absolute path from the document root to the GeoIRI folder:
 
