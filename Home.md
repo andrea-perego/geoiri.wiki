@@ -49,7 +49,7 @@ In such a case, a number of solutions might be devised. For instance, the servic
 
 Anyway, as said earlier, the purpose of GeoIRI is more to give a working example of how to denote geometries by resolvable HTTP URIs, rather than proposing the best solution for this.
 
-Similarly, the URI patterns proposed above are a simple example of how to organise such URIs.
+Similarly, the URI patterns proposed above are simply an example of how to organise such URIs.
 
 ## Supported Encodings
 
