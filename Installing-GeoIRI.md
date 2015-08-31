@@ -65,7 +65,7 @@ In the following instructions, we use as document root `/var/www/`, and we suppo
   // The username of the database owner
   $user = 'geoiri';
   // The password of the database owner
-  $password = '';
+  $password = 'ThePasswordYouChose';
   // The database host name specification
   $host = 'localhost';
   // The port used by PostgreSQL. This parameter is optional, and must be specified only if 
