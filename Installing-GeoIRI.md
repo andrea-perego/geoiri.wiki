@@ -7,12 +7,11 @@ In order to set up the GeoIRI API, the following software need to be installed.
 * Web server:
   * [Apache HTTP Server](http://httpd.apache.org/)
 * Server-side scripting language:
-  * [PHP](http://php.net/)
+  * [PHP](http://php.net/) ≥ 5.3.x
 * Database and geometry engine:
   * [PostgreSQL](http://www.postgresql.org/)
   * [PostGIS](http://postgis.net/)
 * Extensions and libraries used by GeoIRI:
-  * [MDB2](http://pear.php.net/package/MDB2/): to connect to the database.
   * [conNeg](https://github.com/ptlis/conneg): to manage content negotiation.
   * [EasyRdf](http://www.easyrdf.org/) + [ML/JSON-LD](https://github.com/lanthaler/JsonLD): to generate the N3, Turtle, N-Triples, and JSON-LD RDF serialisations.
 
@@ -26,7 +25,14 @@ GeoIRI requires the [`mod_rewrite`](http://httpd.apache.org/docs/current/mod/mod
 
 Other directives are specified in the [`demo/.htaccess`](/andrea-perego/geoiri/blob/master/demo/.htaccess) file.
 
-### Create a PostGIS-enabled database
+### Configuring PHP
+
+GeoIRI requires the following PHP extensions to be installed and loaded:
+
+* [`pgsql`](http://php.net/manual/en/pgsql.installation.php) - PostgreSQL support
+* [`xsl`](http://php.net/manual/en/xsl.installation.php) - Support to XSL transformations
+
+### Creating a PostGIS-enabled database
 
 GeoIRI uses PostGIS only to return geometries in different encodings, and it does not store any content. A database is however needed to use PostGIS functionalities. 
 
@@ -43,17 +49,6 @@ postgres=# \connect geoiri
 postgres=# CREATE EXTENSION postgis;;
 postgres=# \q
 ```
-
-### Installing MDB2
-
-Install [MDB2](http://pear.php.net/manual/en/package.database.mdb2.intro.php) via [PEAR](http://pear.php.net/), along with the `MDB2#pgsql` driver:
-
-```bash
-$ pear install MDB2
-$ pear install MDB2#pgsql
-```
-
-Instructions on how to install PEAR can be found [here](http://pear.php.net/manual/en/installation.getting.php).
 
 ### Setting up the GeoIRI API
 
