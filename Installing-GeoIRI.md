@@ -11,7 +11,7 @@ In order to set up the GeoIRI API, the following software need to be installed.
 * Database and geometry engine:
   * [PostgreSQL](http://www.postgresql.org/)
   * [PostGIS](http://postgis.net/)
-* Extensions and libraries used by GeoIRI:
+* Libraries used by GeoIRI:
   * [conNeg](https://github.com/ptlis/conneg): to manage content negotiation.
   * [EasyRdf](http://www.easyrdf.org/) + [ML/JSON-LD](https://github.com/lanthaler/JsonLD): to generate the N3, Turtle, N-Triples, and JSON-LD RDF serialisations.
 
