@@ -46,7 +46,7 @@ $ psql
 postgres=# CREATE ROLE geoiri LOGIN PASSWORD 'ChooseYourPassword' SUPERUSER INHERIT CREATEDB NOCREATEROLE ;
 postgres=# CREATE DATABASE geoiri WITH OWNER = geoiri ENCODING = 'UTF8';
 postgres=# \connect geoiri
-postgres=# CREATE EXTENSION postgis;;
+postgres=# CREATE EXTENSION postgis;
 postgres=# \q
 ```
 
