@@ -4,11 +4,11 @@
 
 GeoIRI is an experimental implementation of a URI/IRI space meant to denote arbitrary geometries, in arbitrary coordinate reference systems, by resolvable HTTP URI/IRIs.
 
-This work builds upon the pioneering approach adopted by [Ian Davis](http://iandavis.com/) at [PlaceTime.com](http://vocab.org/placetime/) for spatial coordinates, where two-dimensional points in the [WGS84 datum](http://en.wikipedia.org/wiki/World_Geodetic_System) are encoded directly in the relevant URI, which is then resolved to different representations based on HTTP content negotiation.
+This work builds upon the pioneering approach adopted by [Ian Davis](http://iandavis.com/) for the [PlaceTime GeoPoint URI Space](http://blog.iandavis.com/2003/04/placetime-uri-space/) service (no longer operational), where two-dimensional points in the [WGS84 datum](http://en.wikipedia.org/wiki/World_Geodetic_System) are encoded directly in the relevant URI, which is then resolved to different representations based on HTTP content negotiation.
 
 For instance, the following PlaceTime.com URI
 
-<pre><a href="http://vocab.org/placetime/geopoint/wgs84/X0Y0">http://vocab.org/placetime/geopoint/wgs84/X0Y0</a></pre>
+<pre>http://placetime.com/geopoint/wgs84/X0Y0</pre>
 
 denotes point with 0° of latitude (`Y0`) and 0° of longitude (`X0`) in the WGS84 datum.
 
